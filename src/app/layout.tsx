@@ -92,10 +92,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5DLRC8GP');`
           }}
         />
-        <Script
-          src="https://widgets.sociablekit.com/google-reviews/widget.js"
-          strategy="lazyOnload"
-        />
+        {/* SociableKit retiré — remplacé par l'intégration Google Places API native */}
         <Script
           src="https://datafa.st/js/script.js"
           strategy="lazyOnload"

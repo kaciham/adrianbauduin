@@ -64,6 +64,12 @@ const getStaticRoutes = (): MetadataRoute.Sitemap => {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/temoignages-clients`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
   ]
 }
 

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -30,7 +31,16 @@ export default function Home() {
           <About />
           <Realisation />
           <Collaborations />
-          <GoogleReviews />
+          <Suspense fallback={
+            <section className="bg-gray-50 py-16">
+              <div className="container mx-auto px-4 text-center">
+                <h2 className="text-3xl md:text-6xl font-bold mb-6 text-gray-900">Avis Clients</h2>
+                <p className="text-lg text-gray-600">Chargement des avis...</p>
+              </div>
+            </section>
+          }>
+            <GoogleReviews />
+          </Suspense>
           <Contact />
         </main>
         <Footer />
