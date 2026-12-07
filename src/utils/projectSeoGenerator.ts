@@ -23,7 +23,6 @@ export interface ProjectSEOData {
     images: string[]
   }
   structuredData: {
-    product: object
     article: object
     breadcrumb: object
   }
@@ -79,7 +78,6 @@ export function generateProjectSEO(project: DatabaseProject): ProjectSEOData {
       images: optimizedImages.map(img => img.url)
     },
     structuredData: {
-      product: generateProductSchema(project, baseUrl),
       article: generateArticleSchema(project, baseUrl),
       breadcrumb: generateBreadcrumbSchema({ title: project.title, slug: project.slug })
     }
@@ -111,7 +109,7 @@ function generateOptimizedImages(project: DatabaseProject, baseUrl: string) {
   if (!project.images || project.images.length === 0) {
     // Fallback to default image
     return [{
-      url: `${baseUrl}/projects/default-trophy.webp`,
+      url: `${baseUrl}/projects/createur-trophee-design-ecoposs.webp`,
       width: 800,
       height: 600,
       alt: `Trophée ${project.title} en bois sur mesure par Adrian Bauduin, ébéniste à Lille`
@@ -138,71 +136,6 @@ function generateOptimizedImages(project: DatabaseProject, baseUrl: string) {
 }
 
 /**
- * Generates Product structured data for better e-commerce SEO
- */
-function generateProductSchema(project: DatabaseProject, baseUrl: string) {
-  const materials = Array.isArray(project.materials) ? project.materials.join(', ') : (project.materials || 'bois massif')
-  const techniques = Array.isArray(project.techniques) ? project.techniques.join(', ') : (project.techniques || 'artisanal')
-  
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": `Trophée ${project.title} en ${materials}`,
-    "description": project.description,
-    "image": project.images?.[0] || `${baseUrl}/projects/default-trophy.webp`,
-    "brand": {
-      "@type": "Brand",
-      "name": "Adrian Bauduin"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "Adrian Bauduin - Ébénisterie",
-      "url": baseUrl,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "30 Rue Henri Regnault",
-        "addressLocality": "Lille",
-        "postalCode": "59000",
-        "addressCountry": "FR"
-      }
-    },
-    "category": "Trophée personnalisé",
-    "material": materials,
-    "artMedium": techniques,
-    "dateCreated": project.year ? `${project.year}-01-01` : project.createdAt,
-    "artform": "Ébénisterie",
-    "artworkSurface": "Bois massif",
-    "offers": {
-      "@type": "Offer",
-      "availability": "https://schema.org/MadeToOrder",
-      "priceCurrency": "EUR",
-      "seller": {
-        "@type": "Organization",
-        "name": "Adrian Bauduin",
-        "url": baseUrl
-      }
-    },
-    "additionalProperty": [
-      {
-        "@type": "PropertyValue",
-        "name": "Technique",
-        "value": techniques
-      },
-      {
-        "@type": "PropertyValue", 
-        "name": "Matériau principal",
-        "value": materials
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Type de produit",
-        "value": "Trophée sur mesure"
-      }
-    ]
-  }
-}
-
-/**
  * Generates Article structured data for content SEO
  */
 function generateArticleSchema(project: DatabaseProject, baseUrl: string) {
@@ -211,11 +144,12 @@ function generateArticleSchema(project: DatabaseProject, baseUrl: string) {
     "@type": "Article",
     "headline": `Création du trophée ${project.title} en bois sur mesure`,
     "description": project.description,
-    "image": project.images?.[0] || `${baseUrl}/projects/default-trophy.webp`,
+    "image": absoluteUrl(project.images?.[0], baseUrl),
     "datePublished": project.createdAt,
     "dateModified": project.updatedAt || project.createdAt,
     "author": {
       "@type": "Person",
+      "@id": `${baseUrl}/#adrian-bauduin`,
       "name": "Adrian Bauduin",
       "url": `${baseUrl}/ebeniste-lille`,
       "sameAs": [
@@ -228,7 +162,7 @@ function generateArticleSchema(project: DatabaseProject, baseUrl: string) {
       "name": "Adrian Bauduin - Ébénisterie",
       "logo": {
         "@type": "ImageObject",
-        "url": `${baseUrl}/logo.webp`
+        "url": `${baseUrl}/projects/logo_adrian_bauduin_blanc.svg`
       },
       "url": baseUrl
     },
@@ -326,4 +260,8 @@ export function generateSlugFromTitle(title: string): string {
     .trim() // Remove leading/trailing spaces
     .replace(/^-+|-+$/g, '') // Remove leading/trailing hyphens
     .substring(0, 50) // Limit length
+}
+function absoluteUrl(path: string | undefined, baseUrl: string): string {
+  if (!path) return `${baseUrl}/projects/createur-trophee-design-ecoposs.webp`
+  return path.startsWith('http') ? path : `${baseUrl}${path}`
 }

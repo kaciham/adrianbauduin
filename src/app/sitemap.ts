@@ -47,12 +47,6 @@ const getStaticRoutes = (): MetadataRoute.Sitemap => {
       priority: 1,
     },
     {
-      url: `${baseUrl}/collaboration`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/faq`,
       lastModified: currentDate,
       changeFrequency: 'monthly',

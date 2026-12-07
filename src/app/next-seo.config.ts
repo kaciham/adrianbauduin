@@ -15,12 +15,13 @@ const businessInfo = {
     addressCountry: "FR"
   },
   coordinates: {
-    latitude: 50.6292,
-    longitude: 3.0573
+    latitude: 50.6327942,
+    longitude: 3.0302126
   },
   socialMedia: {
     linkedin: "https://www.linkedin.com/in/adrian-bauduin-1b152b220/",
-    instagram: "https://www.instagram.com/adrianbauduin/"
+    instagram: "https://www.instagram.com/adrianbauduin/",
+    googleBusiness: "https://www.google.com/maps?cid=16751629486346660350"
   }
 };
 
@@ -28,8 +29,20 @@ const businessInfo = {
 export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": businessInfo.name,
+  "name": "Adrian Bauduin",
+  "alternateName": "Adrian Bauduin - Ébéniste créateur de trophées",
   "image": businessInfo.image,
+  "logo": `${url}/projects/logo_adrian_bauduin_blanc.svg`,
+  "email": "bauduin.adrian@gmail.com",
+  "founder": {
+    "@type": "Person",
+    "@id": `${url}/#adrian-bauduin`,
+    "name": "Adrian Bauduin",
+    "jobTitle": "Designer et ébéniste",
+    "image": `${url}/projects/adrianprofile2.webp`,
+    "knowsAbout": ["Ébénisterie", "Trophées sur mesure", "Gravure laser", "Impression UV", "Usinage CNC"],
+    "sameAs": [businessInfo.socialMedia.linkedin, businessInfo.socialMedia.instagram]
+  },
   "@id": businessInfo.url,
   "url": businessInfo.url,
   "telephone": businessInfo.telephone,
@@ -50,10 +63,11 @@ export const localBusinessSchema = {
     "longitude": businessInfo.coordinates.longitude
   },
   "priceRange": "€€",
-  "hasMap": `https://www.google.com/maps/place/Lille/@${businessInfo.coordinates.latitude},${businessInfo.coordinates.longitude},17z`,
+  "hasMap": businessInfo.socialMedia.googleBusiness,
   "sameAs": [
     businessInfo.socialMedia.linkedin,
-    businessInfo.socialMedia.instagram
+    businessInfo.socialMedia.instagram,
+    businessInfo.socialMedia.googleBusiness
   ],
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",

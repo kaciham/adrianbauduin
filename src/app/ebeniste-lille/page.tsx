@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import NavbarFixed from '../components/NavbarFixed';
+import Footer from '../components/Footer';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
@@ -46,7 +48,8 @@ export default function EbenisteLillePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       
-      <div className="min-h-screen bg-gray-50">
+      <NavbarFixed />
+      <div className="min-h-screen bg-gray-50 pt-30 sm:pt-[10vh]">
         {/* Hero */}
         <header className="bg-gradient-to-br from-amber-50 to-orange-50">
           <div className="container mx-auto px-4 py-20">
@@ -224,6 +227,7 @@ export default function EbenisteLillePage() {
           </div>
         </section>
       </div>
+      <Footer />
     </>
   );
 }

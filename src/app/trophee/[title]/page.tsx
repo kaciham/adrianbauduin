@@ -149,7 +149,6 @@ const TropheePage = async ({ params }: Props) => {
   const combinedSchema = {
     "@context": "https://schema.org",
     "@graph": [
-      seoData.structuredData.product,
       seoData.structuredData.article,
       seoData.structuredData.breadcrumb
     ]

@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import NavbarFixed from '../components/NavbarFixed';
+import Footer from '../components/Footer';
 
 export const metadata: Metadata = {
   title: 'FAQ - Questions Fréquentes | Adrian Bauduin Ébéniste',
@@ -61,7 +63,8 @@ export default function FAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      <div className="min-h-screen bg-gray-50">
+      <NavbarFixed />
+      <div className="min-h-screen bg-gray-50 pt-30 sm:pt-[10vh]">
         <header className="bg-white shadow-sm">
           <div className="container mx-auto px-4 py-16">
             <h1 className="text-4xl font-bold text-gray-900 mb-6">
@@ -103,6 +106,7 @@ export default function FAQPage() {
           </div>
         </main>
       </div>
+      <Footer />
     </>
   );
 }

@@ -14,7 +14,7 @@ const About = () => {
         <div className="flex flex-col md:flex-row justify-center px-auto items-center gap-8 m-4 md:m-8 text-gray-900 w-full max-w-7xl">
           <Image
             src="/projects/createur-trophee-design-ecoposs.webp"
-            alt="createur-trophee-design-ecoposs"
+            alt="Trophée en bois design créé par Adrian Bauduin pour la Biennale Ecoposs"
             width={600}
             height={400}
             className="w-full md:w-1/2 rounded-3xl transition-all duration-300 hover:sepia shadow-xl"
@@ -35,7 +35,7 @@ const About = () => {
         <div className="flex flex-col md:flex-row-reverse justify-center items-center gap-8 m-4 md:m-8 text-gray-900 w-full max-w-7xl">
           <Image
             src="/projects/adrianprofile2.webp"
-            alt="adrian-bauduin-ébéniste-créateur-de-trophées-sur-mesure"
+            alt="Adrian Bauduin, ébéniste créateur de trophées sur mesure à Lille"
             width={600}
             height={500}
             className="w-full md:w-1/2 rounded-3xl transition-all duration-300 hover:grayscale shadow-xl"
@@ -83,7 +83,7 @@ const About = () => {
           <div className="flex-1 flex justify-center items-center w-full md:w-auto">
         <Image
           src="/projects/trophee-dfcg-hauts-de-france-2025-prix-finance.webp"
-          alt="trophee-dfcg-hauts-de-france-2025-prix-finance"
+          alt="Trophée en bois du prix Finance DFCG Hauts-de-France 2025"
           width={400}
           height={150}
           className=' rounded-3xl hover:scale-110 transition-transform shadow-xl duration-300'
@@ -106,7 +106,7 @@ const About = () => {
         <div className="text-gray-900 mx-4 sm:mx-8 md:mx-12">
             <div className="flex flex-col sm:flex-row justify-evenly items-center gap-4 my-4 px-4 md:px-0 text-gray-900 w-full max-w-7xl mx-auto">
             <div className="w-full sm:w-2/3 h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg">
-              <Image src="/projects/creation-artistique-bois-gravure-laser-design.webp" alt="creation-artistique-bois-gravure-laser-design" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
+              <Image src="/projects/creation-artistique-bois-gravure-laser-design.webp" alt="Création artistique en bois gravée au laser" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
             </div>
               <div className='bg-[#6E849A] bg-opacity-10 p-6 rounded-lg max-w-2xl sm:w-1/3 text-white h-48 md:h-64 lg:h-80 flex flex-col justify-around items-center sm:justify-center sm:gap-4'> 
                 <h3 className='text-lg sm:text-xl md:text-xl lg:text-2xl font-bolder text-center uppercase md:m-2'>Gravure Laser</h3>
@@ -115,7 +115,7 @@ const About = () => {
             </div>  
             <div className="flex flex-col sm:flex-row-reverse justify-center items-center gap-4 my-4  px-4 md:px-0 text-gray-900 w-full max-w-7xl mx-auto">
             <div className="w-full sm:w-2/3 h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg">
-              <Image src="/projects/BIENNALE_ECOPOSS/trophees-ecoposs-concours-nouvelles-osons-leloge-du-futur.webp" alt="trophees-ecoposs-concours-nouvelles-osons-leloge-du-futur" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
+              <Image src="/projects/BIENNALE_ECOPOSS/trophees-ecoposs-concours-nouvelles-osons-leloge-du-futur.webp" alt="Trophées Ecoposs du concours de nouvelles Osons l’éloge du futur" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
             </div>
               <div className='bg-[#6E849A] bg-opacity-10 p-6 rounded-lg max-w-2xl sm:w-1/3 text-white h-48 md:h-64 lg:h-80 flex flex-col justify-around items-center sm:justify-center sm:gap-4'>
                 <h3 className='text-lg sm:text-xl md:text-xl lg:text-2xl font-bolder text-center uppercase md:m-2'>Impression UV</h3>
@@ -125,7 +125,7 @@ const About = () => {
             </div>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 my-4  px-4 md:px-0 text-gray-900 w-full max-w-7xl mx-auto">
             <div className="w-full sm:w-2/3 h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg">
-              <Image src="/projects/concours_court_metrage_CPAM/trophee-artistique-bois-grave-incrustation.webp" alt="trophee-artistique-bois-grave-incrustation" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
+              <Image src="/projects/concours_court_metrage_CPAM/trophee-artistique-bois-grave-incrustation.webp" alt="Trophée artistique en bois gravé avec incrustation pour la CPAM Lille-Douai" width={400} height={100} className='w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-98 shadow-xl' />
             </div>
               <div className='bg-[#6E849A] bg-opacity-10 p-6 rounded-lg max-w-2xl sm:w-1/3 text-white h-48 md:h-64 lg:h-80 flex flex-col justify-around items-center sm:justify-center sm:gap-4'>
                 <h3 className='text-lg sm:text-xl md:text-xl lg:text-2xl font-bolder text-center uppercase md:m-2'>USINAGE CNC</h3>
